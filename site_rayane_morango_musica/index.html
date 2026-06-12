@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Rayane, minha Pandinha ❤️🐼🍓</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+    :root {
+      --bg-1: #080808;
+      --bg-2: #16080d;
+      --card: rgba(18, 18, 18, 0.86);
+      --card-strong: rgba(25, 25, 25, 0.94);
+      --red: #ff0040;
+      --red-2: #d60036;
+      --pink: #ff7aa8;
+      --gold: #ffd166;
+      --white: #fff7fb;
+      --soft: #d8c8cf;
+      --muted: #9c8f96;
+      --border: rgba(255, 0, 64, 0.32);
+      --panda-black: #050505;
+      --panda-white: #f9f4ee;
+
+      /* Personalização principal */
+      --girlfriend-name: "Rayane";
+      --girlfriend-nickname: "Pandinha";
+      --start-date: "15/03/2023";
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 0, 64, 0.18), transparent 35%),
+        radial-gradient(circle at 85% 10%, rgba(255, 209, 102, 0.11), transparent 30%),
+        radial-gradient(circle at 50% 85%, rgba(255, 122, 168, 0.10), transparent 38%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, #22070c);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(circle at center, black, transparent 78%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.08;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+      z-index: 1;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      bottom: -60px;
+      font-size: clamp(1rem, 2vw, 2.2rem);
+      opacity: 0;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 0 12px rgba(255, 0, 64, .55));
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(.7); opacity: 0; }
+      10% { opacity: .85; }
+      80% { opacity: .75; }
+      100% { transform: translateY(-115vh) rotate(24deg) scale(1.2); opacity: 0; }
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 5;
+      padding: 30px 0 70px;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 70px 0 40px;
+    }
+
+    .hero-card {
+      position: relative;
+      width: min(980px, 100%);
+      padding: clamp(32px, 6vw, 74px);
+      border: 1px solid var(--border);
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, rgba(255, 0, 64, 0.08), transparent 30%),
+        linear-gradient(315deg, rgba(255, 209, 102, 0.09), transparent 25%),
+        var(--card);
+      box-shadow:
+        0 25px 80px rgba(0, 0, 0, .65),
+        inset 0 1px 0 rgba(255, 255, 255, .08),
+        0 0 45px rgba(255, 0, 64, .15);
+      backdrop-filter: blur(22px);
+      overflow: hidden;
+      animation: heroIn 1.2s ease both;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: conic-gradient(from 180deg, transparent, rgba(255,0,64,.45), transparent, rgba(255,209,102,.35), transparent);
+      z-index: -1;
+      filter: blur(22px);
+      opacity: .45;
+      animation: spinGlow 9s linear infinite;
+    }
+
+    @keyframes spinGlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes heroIn {
+      from { opacity: 0; transform: translateY(28px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      color: var(--soft);
+      background: rgba(255, 255, 255, .045);
+      border: 1px solid rgba(255, 255, 255, .09);
+      margin-bottom: 24px;
+      font-size: .96rem;
+    }
+
+    .panda-face {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--panda-white);
+      color: #111;
+      box-shadow: inset 10px 0 0 rgba(0, 0, 0, .08);
+      animation: pandaBounce 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pandaBounce {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(4deg); }
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 8vw, 6.4rem);
+      line-height: .95;
+      letter-spacing: -3px;
+      font-weight: 800;
+      margin-bottom: 22px;
+      background: linear-gradient(90deg, var(--white), var(--pink), var(--gold), var(--red));
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      color: transparent;
+      animation: gradientText 5s ease infinite;
+      filter: drop-shadow(0 0 22px rgba(255, 0, 64, .25));
+    }
+
+    @keyframes gradientText {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .subtitle {
+      width: min(780px, 100%);
+      margin: 0 auto 30px;
+      color: var(--soft);
+      font-size: clamp(1.05rem, 2vw, 1.45rem);
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .subtitle strong,
+    .highlight {
+      color: var(--white);
+      font-weight: 700;
+      text-shadow: 0 0 16px rgba(255, 0, 64, .35);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    button, .link-btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font: inherit;
+      font-weight: 700;
+      padding: 16px 22px;
+      border-radius: 999px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--red), var(--red-2));
+      box-shadow: 0 16px 34px rgba(255, 0, 64, .25), inset 0 1px 0 rgba(255,255,255,.18);
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+    }
+
+    button:hover, .link-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 22px 44px rgba(255, 0, 64, .38), 0 0 22px rgba(255, 209, 102, .25);
+      filter: brightness(1.08);
+    }
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .10);
+      box-shadow: none;
+      color: var(--soft);
+    }
+
+    .section {
+      margin: 34px 0;
+      padding: clamp(24px, 5vw, 44px);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background:
+        linear-gradient(135deg, rgba(255, 0, 64, .08), transparent 40%),
+        var(--card);
+      box-shadow: 0 22px 58px rgba(0,0,0,.38);
+      backdrop-filter: blur(18px);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin-bottom: 18px;
+      line-height: 1.05;
+    }
+
+    .section-title span {
+      background: linear-gradient(90deg, var(--pink), var(--gold));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .text {
+      color: var(--soft);
+      font-size: clamp(1rem, 1.6vw, 1.18rem);
+      line-height: 1.85;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .story-card {
+      min-height: 170px;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.08);
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255, 0, 64, .36);
+    }
+
+    .story-card .icon {
+      font-size: 2.15rem;
+      margin-bottom: 13px;
+      display: block;
+    }
+
+    .story-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .story-card p {
+      color: var(--soft);
+      line-height: 1.65;
+      font-size: .98rem;
+    }
+
+    .counter {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .counter-box {
+      padding: 20px 14px;
+      text-align: center;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(255, 0, 64, .14), rgba(255,255,255,.04));
+      border: 1px solid rgba(255, 0, 64, .17);
+    }
+
+    .counter-box strong {
+      display: block;
+      font-size: clamp(1.7rem, 4vw, 3rem);
+      line-height: 1;
+      color: var(--white);
+    }
+
+    .counter-box small {
+      display: block;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(11px, 2vw, 22px);
+      margin-top: 26px;
+    }
+
+    .photo-frame {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 24px;
+      overflow: hidden;
+      background: var(--card-strong);
+      border: 1px solid rgba(255, 0, 64, .22);
+      box-shadow: 0 18px 40px rgba(0,0,0,.35);
+      transform: translateZ(0);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.94) contrast(1.05) saturate(1.06);
+      transition: transform .5s ease, filter .5s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.07);
+      filter: brightness(1.08) contrast(1.12) saturate(1.12);
+    }
+
+    .photo-frame::after {
+      content: attr(data-caption);
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(0,0,0,.58);
+      color: var(--white);
+      font-size: .85rem;
+      line-height: 1.35;
+      transform: translateY(8px);
+      opacity: 0;
+      transition: all .28s ease;
+      backdrop-filter: blur(12px);
+    }
+
+    .photo-frame:hover::after,
+    .photo-frame:focus-within::after {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .photo-fallback {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 12px;
+      color: var(--soft);
+      font-size: 1rem;
+    }
+
+    .photo-fallback b {
+      display: block;
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .letter {
+      position: relative;
+      margin-top: 22px;
+      padding: clamp(22px, 4vw, 42px);
+      border-radius: 26px;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, .06), transparent),
+        rgba(255,255,255,.035);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .letter p {
+      color: var(--soft);
+      font-size: clamp(1.04rem, 1.8vw, 1.25rem);
+      line-height: 1.95;
+      margin-bottom: 18px;
+    }
+
+    .letter .signature {
+      margin-top: 25px;
+      font-size: 1.25rem;
+      color: var(--white);
+      text-align: right;
+      font-weight: 700;
+    }
+
+    .music-player {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    .music-player p {
+      color: var(--soft);
+      line-height: 1.55;
+      flex: 1 1 270px;
+    }
+
+    audio {
+      width: min(100%, 360px);
+      accent-color: var(--red);
+    }
+
+    .surprise {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      padding: 20px;
+      background: rgba(0,0,0,.72);
+      backdrop-filter: blur(15px);
+      place-items: center;
+      animation: fadeIn .25s ease;
+    }
+
+    .surprise.show {
+      display: grid;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .surprise-card {
+      width: min(760px, 100%);
+      border-radius: 30px;
+      padding: clamp(28px, 6vw, 58px);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(255, 0, 64, .22), transparent 34%),
+        radial-gradient(circle at 90% 20%, rgba(255, 209, 102, .18), transparent 32%),
+        #101010;
+      border: 1px solid rgba(255, 0, 64, .34);
+      box-shadow: 0 35px 100px rgba(0,0,0,.7), 0 0 50px rgba(255,0,64,.22);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transform: scale(.95);
+      animation: popIn .35s ease forwards;
+    }
+
+    @keyframes popIn {
+      to { transform: scale(1); }
+    }
+
+    .surprise-card h2 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      margin-bottom: 18px;
+    }
+
+    .surprise-card p {
+      color: var(--soft);
+      font-size: clamp(1.05rem, 2vw, 1.28rem);
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .close {
+      margin-top: 16px;
+    }
+
+    .secret-message {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 42px 0 0;
+      line-height: 1.9;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    .heart-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      font-size: 1.8rem;
+      animation: heartPop 1.4s ease-out forwards;
+    }
+
+    @keyframes heartPop {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0deg); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%, -190%) scale(1.4) rotate(22deg); }
+    }
+
+
+
+    .music-fix-button {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--red), var(--red-2));
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, .12);
+      box-shadow: 0 14px 40px rgba(255, 0, 64, .34), 0 0 18px rgba(255, 209, 102, .18);
+      font-size: .95rem;
+    }
+
+    .music-fix-button.show {
+      display: inline-flex;
+      animation: musicPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.03); }
+    }
+
+    .music-note {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translateX(-50%);
+      z-index: 81;
+      display: none;
+      max-width: min(92vw, 440px);
+      padding: 12px 16px;
+      border-radius: 18px;
+      text-align: center;
+      color: var(--soft);
+      background: rgba(0, 0, 0, .72);
+      border: 1px solid rgba(255, 0, 64, .30);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, .35);
+      font-size: .92rem;
+    }
+
+    .music-note.show {
+      display: block;
+    }
+
+    @media (max-width: 800px) {
+      .story-grid,
+      .counter {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .photo-frame {
+        border-radius: 18px;
+      }
+
+      .photo-frame::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 35px;
+      }
+
+      .hero-card,
+      .section {
+        border-radius: 24px;
+      }
+
+      h1 {
+        letter-spacing: -1.6px;
+      }
+
+      .story-grid,
+      .counter {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      button, .link-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+  <div class="floating-hearts" aria-hidden="true">
+    <span style="left: 6%; animation-duration: 13s; animation-delay: 0s;">❤️</span>
+    <span style="left: 14%; animation-duration: 15s; animation-delay: 1.2s;">🍓</span>
+    <span style="left: 22%; animation-duration: 16s; animation-delay: 2s;">🐼</span>
+    <span style="left: 31%; animation-duration: 12s; animation-delay: 1s;">💕</span>
+    <span style="left: 43%; animation-duration: 18s; animation-delay: 3.3s;">🍓</span>
+    <span style="left: 52%; animation-duration: 17s; animation-delay: 4s;">🌹</span>
+    <span style="left: 64%; animation-duration: 14s; animation-delay: 3s;">💖</span>
+    <span style="left: 73%; animation-duration: 16s; animation-delay: .8s;">🍓</span>
+    <span style="left: 82%; animation-duration: 18s; animation-delay: 1.5s;">🐼</span>
+    <span style="left: 92%; animation-duration: 15s; animation-delay: 5s;">✨</span>
+  </div>
+
+  <main class="container">
+    <section class="hero" id="inicio">
+      <div class="hero-card">
+        <div class="badge">
+          <span class="panda-face">🐼</span>
+          Feito só para Rayane, minha Pandinha 🐼🍓
+        </div>
+
+        <h1>Para Rayane, minha Pandinha 🐼🍓</h1>
+
+        <p class="subtitle">
+          Uma página pequena para tentar guardar uma coisa gigante:
+          o quanto eu amo você desde o nosso começo em <strong>15/03/2023</strong>
+          e desde cada memória que a gente construiu junto.
+        </p>
+
+        <div class="hero-actions">
+          <button onclick="openSurprise()">Abrir minha surpresa ❤️🍓</button>
+          <a class="link-btn ghost-btn" href="#nossa-historia">Ver nossa história 🐼🍓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nossa-historia">
+      <h2 class="section-title">Nossa história <span>começou no ensino médio</span></h2>
+      <p class="text">
+        Tem coisa que começa simples, quase sem avisar, e quando a gente percebe, já virou uma das partes mais bonitas da vida.
+        Com você foi assim, meu amor. Entre conversas, risadas, vergonha, brincadeiras, desentendimentos e aquele jeitinho que só a gente entende,
+        eu fui percebendo que você estava se tornando, pouco a pouco, meu lugar favorito.
+      </p>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <span class="icon">🏫</span>
+          <h3>O começo</h3>
+          <p>No ensino médio, onde tudo começou sem a gente imaginar o tamanho que isso teria.</p>
+        </article>
+
+        <article class="story-card">
+          <span class="icon">❤️</span>
+          <h3>15/03/2023</h3>
+          <p>O dia em que a gente começou a namorar e eu ganhei oficialmente minha Pandinha.</p>
+        </article>
+
+        <article class="story-card">
+          <span class="icon">🌄</span>
+          <h3>Patrimônio da Penha</h3>
+          <p>Uma viagem nossa, uma lembrança especial e mais uma prova de que estar com você deixa tudo melhor.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Desde 15/03/2023, meu coração escolhe você</h2>
+      <p class="text">
+        Esse contador existe para lembrar uma coisa simples: não é só sobre o tempo que passou,
+        é sobre tudo que a gente viveu dentro dele.
+      </p>
+
+      <div class="counter" aria-label="Contador do relacionamento">
+        <div class="counter-box">
+          <strong id="years">0</strong>
+          <small>anos</small>
+        </div>
+        <div class="counter-box">
+          <strong id="months">0</strong>
+          <small>meses</small>
+        </div>
+        <div class="counter-box">
+          <strong id="days">0</strong>
+          <small>dias</small>
+        </div>
+        <div class="counter-box">
+          <strong id="hours">0</strong>
+          <small>horas</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Seis pedacinhos <span>da nossa história</span></h2>
+
+      <div class="gallery">
+        <figure class="photo-frame" data-caption="Amo você <3.">
+          <img src="img/1.jpeg" alt="Foto especial 1" onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;><div><b>📸</b>Foto 1<br>coloque em img/1.jpeg</div></div>'">
+        </figure>
+
+        <figure class="photo-frame" data-caption="Momento com cheiro de sushi hehehe.">
+          <img src="img/2.jpeg" alt="Foto especial 2" onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;><div><b>💕</b>Foto 2<br>coloque em img/2.jpeg</div></div>'">
+        </figure>
+
+        <figure class="photo-frame" data-caption="A Pandinha sendo a pessoa mais linda do mundo, mesmo com esse óculos "lindo".">
+          <img src="img/3.jpeg" alt="Foto especial 3" onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;><div><b>🐼</b>Foto 3<br>coloque em img/3.jpeg</div></div>'">
+        </figure>
+
+        <figure class="photo-frame" data-caption="Nossa primeira viagem sozinhos, de muitas que virão.">
+          <img src="img/4.jpeg" alt="Foto especial 4" onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;><div><b>🌄</b>Foto 4<br>coloque em img/4.jpeg</div></div>'">
+        </figure>
+
+        <figure class="photo-frame" data-caption="Juntos e combinandinho na academia.">
+          <img src="img/5.jpeg" alt="Foto especial 5" onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;><div><b>❤️</b>Foto 5<br>coloque em img/5.jpeg</div></div>'">
+        </figure>
+
+        <figure class="photo-frame" data-caption="Mais uma prova de que nossos momentos simples são os mais especiais.">
+          <img src="img/6.jpeg" alt="Foto especial 6" onerror="this.outerHTML='<div class=&quot;photo-fallback&quot;><div><b>✨</b>Foto 6<br>coloque em img/6.jpeg</div></div>'">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Uma carta para você, <span>Pandinha</span></h2>
+
+      <div class="letter">
+        <p>
+          Meu amor, talvez eu não consiga colocar em palavras tudo que eu sinto, mas eu queria tentar mesmo assim.
+          Você chegou na minha vida de um jeito especial e, desde então, muita coisa mudou.
+          Os dias ficaram mais leves, as conversas ficaram mais importantes e até os momentos simples passaram a ter outro significado.
+        </p>
+
+        <p>
+          Eu amo o seu jeito, amo nossas brincadeiras, amo poder te chamar de Panda ou Pandinha e sentir que esse apelido carrega carinho,
+          intimidade e um pedacinho só nosso. Você não é só minha namorada. Você é minha parceira, minha paz, minha risada fácil
+          e a pessoa que eu quero ter por perto nos dias bons, nos dias difíceis e nos dias completamente aleatórios também.
+        </p>
+
+        <p>
+          Quero que você saiba que, independentemente do destino que nosso futuro tomar, eu terei sempre você como prioridade em qualquer escolha
+          que eu fizer. Não importa a distância, não importa o tempo, só importa que você estará comigo no meu coração.
+        </p>
+
+        <p>
+          Nós podemos ver a nossa evolução como casal desde quando começamos a namorar: como evoluímos juntos, como nos completamos e como
+          nos descobrimos a cada momento. Amo passar tempo com você, mesmo quando ficamos juntos no simples, sem nenhum motivo em especial,
+          pois o que torna o momento simbólico é a sua presença.
+       </p>
+        <p>
+          Desde 15 de março de 2023, eu venho aprendendo que amar também é escolher todos os dias.
+          E eu escolheria você de novo no ensino médio, escolheria você hoje,
+          e escolheria minha Pandinha em todas as versões da minha vida.
+        </p>
+
+        <p>
+          A gente não precisa ter uma frase perfeita, porque talvez a nossa frase esteja sendo escrita aos poucos:
+          em cada risada, em cada abraço, em cada mensagem, em cada saudade e em cada “fica mais um pouquinho”.
+        </p>
+
+        <div class="signature">
+          Com amor,<br>
+          Morango ❤️🍓
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Nossa trilha sonora 🍓🎵</h2>
+
+      <div class="music-player">
+        <p>
+          Assim que você entrar no site, a página tenta tocar a música automaticamente.
+          Se o navegador bloquear, é só tocar no botão de música que aparece na tela.
+        </p>
+        <audio id="bgMusic" controls autoplay loop preload="auto" playsinline>
+          <source src="music/the-night-we-met.mp3" type="audio/mpeg">
+          Seu navegador não conseguiu carregar a música. Coloque o arquivo em music/the-night-we-met.mp3.
+        </audio>
+      </div>
+    </section>
+
+    <footer>
+      <p>Feito com amor, vergonha na cara zero e romantismo nível Pandinha e Morango. 🐼🍓❤️</p>
+      <p><strong>Rayane</strong>, Feliz Dia dos Namorados. Você é indispensável para mim.</p>
+    </footer>
+  </main>
+
+  <button id="musicFixButton" class="music-fix-button" type="button" aria-label="Tocar ou pausar música">🎵 Tocar música 🍓</button>
+  <div id="musicNote" class="music-note">A música tentou começar sozinha. Se o navegador bloquear, toque no botão “Tocar música”. 🍓</div>
+
+  <div class="surprise" id="surprise" role="dialog" aria-modal="true" aria-label="Surpresa para Rayane">
+    <div class="surprise-card">
+      <h2>Rayane, eu te amo ❤️🍓</h2>
+      <p>
+        Te amo do nosso começo no ensino médio até todos os planos que ainda vamos viver.
+        Te amo no riso bobo, na saudade, nas conversas sem fim e nos momentos em que só estar perto já resolve tudo.
+      </p>
+      <p>
+        Você é minha Pandinha, minha companheira, meu amor e uma das melhores partes da minha vida.
+        Obrigado por existir do jeitinho que você existe.
+      </p>
+      <p>
+        Eu escolheria você de novo. Hoje, amanhã e em todas as próximas versões da nossa história. 🐼🍓💕
+      </p>
+      <button class="close" onclick="closeSurprise()">Fechar e guardar no coração ❤️🍓</button>
+      <div class="secret-message">Dica: clique várias vezes pela página para soltar corações e morangos.</div>
+    </div>
+  </div>
+
+  <script>
+    const startDate = new Date(2023, 2, 15, 0, 0, 0);
+
+    function updateLoveCounter() {
+      const now = new Date();
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+
+      if (days < 0) {
+        months -= 1;
+        const previousMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += previousMonth;
+      }
+
+      if (months < 0) {
+        years -= 1;
+        months += 12;
+      }
+
+      const diffMs = now - startDate;
+      const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+      const currentDayHours = now.getHours();
+
+      document.getElementById("years").textContent = Math.max(0, years);
+      document.getElementById("months").textContent = Math.max(0, months);
+      document.getElementById("days").textContent = Math.max(0, days);
+      document.getElementById("hours").textContent = currentDayHours;
+    }
+
+    updateLoveCounter();
+    setInterval(updateLoveCounter, 1000 * 60);
+
+    function openSurprise() {
+      document.getElementById("surprise").classList.add("show");
+      burstHearts(window.innerWidth / 2, window.innerHeight / 2, 34);
+      if (navigator.vibrate) {
+        navigator.vibrate([120, 60, 120]);
+      }
+    }
+
+    function closeSurprise() {
+      document.getElementById("surprise").classList.remove("show");
+    }
+
+    document.getElementById("surprise").addEventListener("click", (event) => {
+      if (event.target.id === "surprise") {
+        closeSurprise();
+      }
+    });
+
+    function burstHearts(x, y, count = 10) {
+      const hearts = ["❤️", "💕", "💖", "🐼", "✨", "🌹", "🍓"];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const heart = document.createElement("span");
+          heart.className = "heart-pop";
+          heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+          heart.style.left = (x + (Math.random() - 0.5) * 180) + "px";
+          heart.style.top = (y + (Math.random() - 0.5) * 100) + "px";
+          heart.style.fontSize = (Math.random() * 1.4 + 1.1) + "rem";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 1500);
+        }, i * 35);
+      }
+    }
+
+    document.addEventListener("click", (event) => {
+      if (event.target.closest("button") || event.target.closest("a")) return;
+      burstHearts(event.clientX, event.clientY, 4);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeSurprise();
+    });
+
+
+
+    const bgMusic = document.getElementById("bgMusic");
+    const musicFixButton = document.getElementById("musicFixButton");
+    const musicNote = document.getElementById("musicNote");
+
+    function showMusicButton(message = "🎵 Tocar música 🍓") {
+      if (!musicFixButton) return;
+      musicFixButton.textContent = message;
+      musicFixButton.classList.add("show");
+      if (musicNote) {
+        musicNote.classList.add("show");
+        setTimeout(() => musicNote.classList.remove("show"), 6000);
+      }
+    }
+
+    function hideMusicButton() {
+      if (!musicFixButton) return;
+      musicFixButton.classList.remove("show");
+      if (musicNote) musicNote.classList.remove("show");
+    }
+
+    async function tryPlayMusic(fromUserAction = false) {
+      if (!bgMusic) return false;
+
+      try {
+        bgMusic.volume = 0.45;
+        bgMusic.muted = false;
+        await bgMusic.play();
+
+        if (fromUserAction) {
+          musicFixButton.textContent = "🎵 Pausar música 🍓";
+          musicFixButton.classList.add("show");
+        } else {
+          hideMusicButton();
+        }
+        return true;
+      } catch (error) {
+        showMusicButton("🎵 Tocar música 🍓");
+        return false;
+      }
+    }
+
+    if (musicFixButton) {
+      musicFixButton.addEventListener("click", async () => {
+        if (!bgMusic) return;
+
+        if (bgMusic.paused) {
+          await tryPlayMusic(true);
+        } else {
+          bgMusic.pause();
+          musicFixButton.textContent = "🎵 Tocar música 🍓";
+          musicFixButton.classList.add("show");
+        }
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      setTimeout(() => tryPlayMusic(false), 300);
+      setTimeout(() => tryPlayMusic(false), 1300);
+    });
+
+    ["click", "touchstart", "keydown", "pointerdown"].forEach((eventName) => {
+      document.addEventListener(eventName, () => {
+        if (bgMusic && bgMusic.paused) {
+          tryPlayMusic(true);
+        }
+      }, { once: true, passive: true });
+    });
+
+    console.log("🐼🍓❤️ Página personalizada para Rayane carregada com sucesso.");
+  </script>
+</body>
+</html>

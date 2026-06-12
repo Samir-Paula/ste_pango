@@ -1,0 +1,21 @@
+COMO USAR ESTE SITE
+
+1. Deixe o arquivo index.html na pasta principal.
+2. As 6 fotos já estão na pasta img com os nomes corretos:
+   - 1.jpeg
+   - 2.jpeg
+   - 3.jpeg
+   - 4.jpeg
+   - 5.jpeg
+   - 6.jpeg
+
+3. Para a música funcionar, coloque seu arquivo de áudio dentro da pasta music com este nome exato:
+   - the-night-we-met.mp3
+
+4. Depois abra o index.html no navegador.
+
+IMPORTANTE SOBRE A MÚSICA:
+O site tenta tocar a música automaticamente assim que abre.
+Alguns navegadores, principalmente no celular, bloqueiam áudio automático com som.
+Por isso, também deixei um botão de emergência “Tocar música” no canto inferior direito.
+Se o navegador bloquear, basta tocar nesse botão uma vez.
